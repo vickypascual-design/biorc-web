@@ -1099,3 +1099,107 @@ html.js .section-head.is-visible .section-head__sub {
   }
 }
 
+
+/* Cookie consent banner */
+.consent {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  background: #161616;
+  color: var(--text);
+  border: 1px solid #333;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+.consent[hidden] {
+  display: none;
+}
+
+.consent__inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.consent__title {
+  margin: 0 0 6px;
+  color: var(--red);
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.consent__text p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.consent__actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Both buttons share one style so neither choice is pushed harder */
+.consent__btn {
+  min-width: 110px;
+  min-height: 44px;
+  padding: 10px 18px;
+  font: 700 15px/1 var(--body);
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--text);
+  cursor: pointer;
+}
+
+.consent__btn:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.consent__btn:focus-visible,
+.site-footer__cookies:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .consent__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .consent__btn {
+    flex: 1;
+  }
+}
+
+.site-footer {
+  padding: 28px 5% 40px;
+  text-align: center;
+  border-top: 1px solid #222;
+}
+
+.site-footer__cookies {
+  min-height: 44px;
+  padding: 8px 12px;
+  font: 400 15px var(--body);
+  color: var(--text-soft);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.site-footer__cookies:hover {
+  color: var(--text);
+}

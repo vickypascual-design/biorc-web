@@ -81,6 +81,82 @@
     initGsap();
   }
 
+  /* Cookie consent + Microsoft Clarity.
+     Clarity only loads after the visitor accepts. The choice is kept in
+     localStorage and can be changed from "Cookie settings" in the footer. */
+  var CONSENT_KEY = 'biorc-consent';
+  var CLARITY_ID = 'zpv7ood5g4';
+  var banner = document.getElementById('consent');
+
+  function readConsent() {
+    try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  }
+
+  function saveConsent(value) {
+    try { localStorage.setItem(CONSENT_KEY, value); } catch (e) { /* private mode */ }
+  }
+
+  function loadClarity() {
+    if (window.clarity) return;
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', CLARITY_ID);
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  }
+
+  function stopClarity() {
+    if (window.clarity) {
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+    }
+    ['_clck', '_clsk'].forEach(function (name) {
+      var host = location.hostname;
+      document.cookie = name + '=; Max-Age=0; path=/';
+      document.cookie = name + '=; Max-Age=0; path=/; domain=' + host;
+      document.cookie = name + '=; Max-Age=0; path=/; domain=.' + host.replace(/^www\./, '');
+    });
+  }
+
+  if (banner) {
+    var opener = null;
+
+    var showBanner = function (fromButton) {
+      opener = fromButton || null;
+      banner.hidden = false;
+      if (fromButton) banner.querySelector('.consent__btn').focus();
+    };
+
+    var hideBanner = function () {
+      banner.hidden = true;
+      if (opener) opener.focus();
+      opener = null;
+    };
+
+    banner.addEventListener('click', function (event) {
+      var choice = event.target.getAttribute('data-consent');
+      if (!choice) return;
+      saveConsent(choice);
+      if (choice === 'granted') { loadClarity(); } else { stopClarity(); }
+      hideBanner();
+    });
+
+    banner.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && opener) hideBanner();
+    });
+
+    document.querySelectorAll('[data-consent-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () { showBanner(btn); });
+    });
+
+    var stored = readConsent();
+    if (stored === 'granted') {
+      loadClarity();
+    } else if (stored !== 'denied') {
+      showBanner();
+    }
+  }
+
   /* Gentle parallax on the bio photo (desktop only, off with reduced motion) */
   var photo = document.querySelector('.hero__photo');
   if (photo) {

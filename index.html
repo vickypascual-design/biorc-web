@@ -20,6 +20,19 @@
 <body>
 
 <a class="skip-link" href="#bio">Skip to content</a>
+
+<section class="consent" id="consent" role="region" aria-labelledby="consent-title" hidden>
+  <div class="consent__inner">
+    <div class="consent__text">
+      <h2 class="consent__title" id="consent-title">Cookies</h2>
+      <p>We would like to use Microsoft Clarity to understand how visitors use this site (clicks, scrolling and anonymised session recordings). It sets analytics cookies only if you accept.</p>
+    </div>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Reject</button>
+      <button type="button" class="consent__btn" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</section>
 <header class="site-nav" id="top">
   <a class="site-nav__brand" href="#top" aria-label="Biorc, back to top">BIORC</a>
   <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu">
@@ -334,6 +347,10 @@
   </section>
 
 </main>
+
+<footer class="site-footer">
+  <button type="button" class="site-footer__cookies" data-consent-open>Cookie settings</button>
+</footer>
 
 <script src="script.js" defer></script>
 </body>
